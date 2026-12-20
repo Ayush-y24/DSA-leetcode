@@ -1,18 +1,17 @@
 class Solution {
 public:
     bool isPalindrome(int x) {
-        if(x < 0 || (x % 10 == 0 && x != 0)){
-            return false;
-        }
+        if (x < 0) return false;
 
-        int newnum = 0;
+        long reversed = 0;
+        int original = x;
 
-        while(x > newnum){
-            int rem = x % 10;
-            newnum = newnum * 10 + rem;
+        while (x != 0) {
+            int digit = x % 10;
+            reversed = reversed * 10 + digit;
             x /= 10;
         }
 
-        return (x == newnum || x == newnum / 10);
+        return original == reversed;
     }
 };
